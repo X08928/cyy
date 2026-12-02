@@ -1,0 +1,46 @@
+下面是 C 语言实现。每次输入后先判断是否猜中；猜错时输出大小提示，如果已用完 N 次，则再输出 `Game Over` 并结束。
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int answer, N;
+    if (scanf("%d %d", &answer, &N) != 2) {
+        return 0;
+    }
+
+    int guess;
+    int count = 0;
+
+    while (scanf("%d", &guess) == 1) {
+        if (guess < 0) {
+            printf("Game Over\n");
+            break;
+        }
+
+        count++;
+
+        if (guess == answer) {
+            if (count == 1) {
+                printf("Bingo!\n");
+            } else if (count <= 3) {
+                printf("Lucky You!\n");
+            } else if (count <= N) {
+                printf("Good Guess!\n");
+            } else {
+                printf("Game Over\n");
+            }
+            break;
+        }
+
+        printf("%s\n", guess > answer ? "Too big" : "Too small");
+
+        if (count >= N) {
+            printf("Game Over\n");
+            break;
+        }
+    }
+
+    return 0;
+}
+```
